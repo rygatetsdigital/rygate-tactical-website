@@ -110,7 +110,7 @@ careerForm?.addEventListener('submit',async event=>{
   if(!careerForm.reportValidity())return;
   const data=new FormData(careerForm);
   const file=data.get('cvFile');
-  if(!(file instanceof File)||file.size<1||file.size>4*1024*1024||file.type!=='application/pdf'){
+  if(!(file instanceof File)||file.size<1||file.size>4*1024*1024||(file.type&&file.type!=='application/pdf')||!file.name.toLowerCase().endsWith('.pdf')){
     if(careerStatus)careerStatus.textContent='Please attach a valid PDF CV no larger than 4 MB.';
     return;
   }
