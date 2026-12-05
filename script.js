@@ -76,3 +76,79 @@ quoteForm?.addEventListener('submit',async event=>{
     if(submitButton)submitButton.disabled=false;
   }
 });
+
+
+// Secure public recruitment intake. CV files are PDF-only and size-limited by the API.
+const RECRUITMENT_API='https://rygate-digital-platform-staging.onrender.com/api/recruitment';
+const careerForm=document.getElementById('careerForm');
+const careerStatus=document.getElementById('careerStatus');
+const careerButton=careerForm?.querySelector('button[type="submit"]');
+const vacancySelect=document.getElementById('careerVacancy');
+const positionInput=document.getElementById('careerPosition');
+
+if(vacancySelect){
+  fetch(RECRUITMENT_API+'/vacancies')
+    .then(response=>{if(!response.ok)throw new Error('Vacancies unavailable');return response.json();})
+    .then(result=>{
+      (result.vacancies||[]).forEach(vacancy=>{
+        const option=document.createElement('option');
+        option.value=vacancy.id;
+        option.textContent=vacancy.title+' — '+(vacancy.location||'South Africa');
+        option.dataset.title=vacancy.title;
+        vacancySelect.appendChild(option);
+      });
+    })
+    .catch(()=>{if(careerStatus)careerStatus.textContent='You may still submit a general application if no vacancy is listed.';});
+  vacancySelect.addEventListener('change',()=>{
+    const selected=vacancySelect.selectedOptions[0];
+    if(selected?.dataset.title&&positionInput)positionInput.value=selected.dataset.title;
+  });
+}
+
+careerForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!careerForm.reportValidity())return;
+  const data=new FormData(careerForm);
+  const file=data.get('cvFile');
+  if(!(file instanceof File)||file.size<1||file.size>4*1024*1024||(file.type&&file.type!=='application/pdf')||!file.name.toLowerCase().endsWith('.pdf')){
+    if(careerStatus)careerStatus.textContent='Please attach a valid PDF CV no larger than 4 MB.';
+    return;
+  }
+  if(careerButton)careerButton.disabled=true;
+  if(careerStatus)careerStatus.textContent='Submitting your application securely…';
+  try{
+    const cvBase64=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(String(reader.result||'').split(',')[1]||'');
+      reader.onerror=()=>reject(new Error('Unable to read the CV file.'));
+      reader.readAsDataURL(file);
+    });
+    const payload={
+      fullName:String(data.get('fullName')||'').trim(),
+      email:String(data.get('email')||'').trim(),
+      phone:String(data.get('phone')||'').trim(),
+      location:String(data.get('location')||'').trim(),
+      vacancyId:String(data.get('vacancyId')||'')||null,
+      positionAppliedFor:String(data.get('positionAppliedFor')||'').trim(),
+      psiraNumber:String(data.get('psiraNumber')||'').trim(),
+      psiraGrade:String(data.get('psiraGrade')||'').trim(),
+      psiraExpiry:String(data.get('psiraExpiry')||'')||null,
+      coverNote:String(data.get('coverNote')||'').trim(),
+      consent:data.get('consent')==='true',
+      cvFileName:file.name,
+      cvMimeType:'application/pdf',
+      cvBase64
+    };
+    const response=await fetch(RECRUITMENT_API+'/applications',{
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',body:JSON.stringify(payload)
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||'Your application could not be submitted. Please try again.');
+    if(careerStatus)careerStatus.textContent='Application received. Your candidate reference is '+result.candidateReference+'. Keep this reference for future correspondence.';
+    careerForm.reset();
+  }catch(error){
+    if(careerStatus)careerStatus.textContent=error instanceof Error?error.message:'Application submission failed. Please try again.';
+  }finally{
+    if(careerButton)careerButton.disabled=false;
+  }
+});
