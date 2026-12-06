@@ -7,3 +7,25 @@
 
 /* Online recruitment application */
 .careers-intro{max-width:720px;margin-bottom:35px}.career-form{max-width:900px}.career-form .form-grid small{display:block;margin-top:6px;color:#777;font-weight:400;font-size:11px}.career-form input[type="file"]{padding:9px;background:#fff}.career-form button:disabled{opacity:.6;cursor:wait}
+
+
+/* Visual identity refresh: image-led capability panels and clear ecosystem access */
+.portal-link{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:1px solid #d8d8d8;color:#222!important;font-weight:700;white-space:nowrap}
+.portal-link:hover{border-color:var(--red);background:#fafafa}
+.visual-showcase{padding:18px 0 78px;background:#090909}
+.showcase-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}
+.showcase-card{min-height:270px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;color:#fff;background-color:#242424;background-size:cover;background-position:center;transition:transform .25s ease,filter .25s ease}
+.showcase-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050505ed 0%,#05050555 60%,#05050518 100%)}
+.showcase-card:after{content:"";position:absolute;inset:0;z-index:-2;background:inherit;background-size:cover;background-position:center;transition:transform .45s ease}
+.showcase-card:hover:after,.showcase-card:focus-visible:after{transform:scale(1.07)}
+.showcase-guarding{background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85')}
+.showcase-technology{background-image:url('https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=1100&q=85')}
+.showcase-assessment{background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=85')}
+.showcase-kicker{font-size:10px;letter-spacing:2px;font-weight:700;color:#ffb7c2;margin-bottom:10px}
+.showcase-card strong{font-family:Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;font-size:clamp(22px,2.5vw,31px);line-height:1.08;max-width:300px}
+.showcase-arrow{font-size:12px;font-weight:700;margin-top:17px;color:#fff}
+.showcase-card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.service-card{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.service-card:hover{box-shadow:0 14px 34px #0005}
+@media(max-width:820px){.portal-link{justify-content:center}.showcase-grid{grid-template-columns:1fr 1fr}.showcase-card:first-child{grid-column:1/-1;min-height:230px}.showcase-card{min-height:210px}}
+@media(max-width:560px){.visual-showcase{padding:12px 0 55px}.showcase-grid{grid-template-columns:1fr}.showcase-card:first-child{grid-column:auto}.showcase-card{min-height:205px}.portal-link{width:100%}}
