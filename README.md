@@ -21,13 +21,13 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 
 ## Deployment and domain safety
 - The intended zero-cost static host is GitHub Pages.
-- The custom domain is `rygatesecurity.co.za`; the existing WordPress/cPanel website remains the live site until a complete replacement has been verified and a rollback/backup plan is ready.
-- Do not change DNS, cPanel, Plesk or the existing WordPress installation as part of routine website commits.
-- Before public cutover, verify the GitHub Pages deployment URL, custom-domain mapping, HTTPS, API CORS allowlist and live form submissions end to end.
+- The custom domain is `rygatesecurity.co.za`; as checked on 6 December 2026, it serves the redesigned Rygate website over HTTPS and the repository contains the matching GitHub Pages `CNAME` file.
+- Keep the previous WordPress/cPanel installation and its backup available as a rollback copy. Routine website commits must not modify DNS, cPanel, Plesk or that installation.
+- The custom-domain page is publicly reachable, but enquiry and recruitment forms still require a live end-to-end submission test against the Render API before operational sign-off.
 
 ## Configuration and operational notes
 - API base URL is currently configured in `script.js` as `https://rygate-digital-platform-staging.onrender.com`.
 - The Render service is currently on its Free plan. It may sleep when idle; first requests can take longer while it wakes.
 - Outbound email dispatch is not yet configured. Enquiries and recruitment applications are stored in the platform; in-app notifications are generated for permitted departments.
 - The hero image and Google Fonts currently load from external providers. They do not require paid subscriptions, but the page is not fully self-contained/offline.
-- Review company contact details, POPIA/privacy notice, WhatsApp number ownership and content/image rights before public cutover.
+- Remaining public-site sign-off: confirm contact details and WhatsApp number ownership; publish an approved POPIA privacy notice and retention wording; confirm image/content rights; and test quotation, assessment and recruitment submissions end to end.
