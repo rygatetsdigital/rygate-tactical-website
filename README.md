@@ -3,7 +3,7 @@
 Static, responsive website for Rygate Tactical Solutions. The site is intended for zero-cost hosting on GitHub Pages and uses the existing Rygate Digital Platform API for public enquiry and recruitment submissions.
 
 ## Files
-- `index.html` — public website, quotation/risk-assessment enquiry form, careers application form and company profile link
+- `index.html` — public website, image-led capability showcase, quotation/risk-assessment enquiry form, careers application form and company profile link
 - `styles.css` — responsive styles and Rygate brand palette
 - `script.js` — public API submission, vacancy lookup and form handling
 - `assets/rygate-logo.jpg` — supplied Rygate logo
@@ -14,6 +14,9 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 - Careers applicants can submit a PDF CV (maximum 4 MB) to `/api/recruitment/applications`. Open vacancies are loaded from `/api/recruitment/vacancies`.
 - The public platform applies origin checks, request validation, rate limits and server-side file signature/size validation.
 - WhatsApp click-to-chat, telephone and email links are provided.
+- A Staff Portal link opens the authorised staff console at `https://rygate-digital-platform-staging.onrender.com/admin`; access remains protected by platform authentication.
+- The public enquiry portal and staff console link back to `https://rygatesecurity.co.za/` for straightforward switching between the public website and internal platform.
+- The image-led capability showcase uses Unsplash image delivery and responsive hover/focus states; it introduces no paid image subscription.
 - Company profile PDF is available for download.
 
 ## Deployment and domain safety
