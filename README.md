@@ -28,6 +28,6 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 ## Configuration and operational notes
 - API base URL is currently configured in `script.js` as `https://rygate-digital-platform-staging.onrender.com`.
 - The Render service is currently on its Free plan. It may sleep when idle; first requests can take longer while it wakes.
-- Outbound email dispatch is not yet configured. Enquiries and recruitment applications are stored in the platform; in-app notifications are generated for permitted departments.
+- Microsoft Graph outbound email is configured on the platform using the existing `admin1@rygatesecurity.co.za` mailbox. Exchange Application RBAC restricts the sender application to that mailbox; end-to-end delivery still requires confirmation from a genuine workflow notification. In-app notifications remain active independently.
 - The hero image and Google Fonts currently load from external providers. They do not require paid subscriptions, but the page is not fully self-contained/offline.
-- Remaining public-site sign-off: confirm contact details and WhatsApp number ownership; publish an approved POPIA privacy notice and retention wording; confirm image/content rights; and test quotation, assessment and recruitment submissions end to end.
+- Remaining public-site sign-off: confirm legal entity and Information Officer details for an approved POPIA privacy notice and retention wording; confirm contact details and WhatsApp number ownership; confirm image/content rights; and test quotation, assessment and recruitment submissions end to end.
