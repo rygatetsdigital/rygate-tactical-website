@@ -24,6 +24,8 @@ const applyWebsiteContent=content=>{
     content.clients.slice(0,30).forEach(name=>{
       if(typeof name!=='string'||!name.trim())return;
       const card=document.createElement('div');card.className='client-wordmark';
+      const logoUrl=safePublicImageUrl(content.clientLogos?.[name.trim()]);
+      if(logoUrl){const logo=document.createElement('img');logo.src=logoUrl;logo.alt=name.trim();logo.loading='lazy';card.appendChild(logo);}
       const label=document.createElement('strong');label.textContent=name.trim();
       card.appendChild(label);clients.appendChild(card);
     });
