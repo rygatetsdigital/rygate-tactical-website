@@ -43,4 +43,4 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 - The website retrieves content from the platform public content API and retains static HTML copy as a fallback if the API is unavailable or cold-starting.
 - Uploaded JPG/PNG/WebP images are limited to 2 MB and stored in the platform PostgreSQL database. Content changes are recorded in an audit log.
 - The CMS uses structured fields and approved theme presets. It is not a drag-and-drop page builder and does not expose raw HTML/CSS or GitHub credentials.
-- Client references are currently text wordmarks; approved official client logo artwork is still required before displaying those logos.
+- Client references remain text wordmarks until approved artwork is supplied. The Website Content Manager supports uploading approved logos and mapping each image URL to its client name; the website then displays the logo with its label.
