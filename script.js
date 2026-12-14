@@ -9,6 +9,18 @@ const ENQUIRY_API='https://rygate-digital-platform-staging.onrender.com/api/enqu
 const quoteForm=document.getElementById('quoteForm');
 const formStatus=document.getElementById('formStatus');
 const submitButton=quoteForm?.querySelector('button[type="submit"]');
+const servicesSelect=document.getElementById('servicesRequired');
+const guardDetails=document.getElementById('guardDetails');
+const guardServiceTypes=new Set(['COMMERCIAL_GUARDING','ARMED_RESPONSE','K9_PATROL','VIP_PROTECTION','EVENT_SECURITY']);
+const updateGuardFields=()=>{
+  const needsGuardDetails=Array.from(servicesSelect?.selectedOptions||[]).some(option=>guardServiceTypes.has(option.value));
+  if(guardDetails){
+    guardDetails.classList.toggle('is-visible',needsGuardDetails);
+    guardDetails.setAttribute('aria-hidden',needsGuardDetails?'false':'true');
+  }
+};
+servicesSelect?.addEventListener('change',updateGuardFields);
+updateGuardFields();
 
 document.querySelectorAll('[data-form-kind="assessment"]').forEach(link=>{
   link.addEventListener('click',()=>{
