@@ -16,7 +16,10 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 - WhatsApp click-to-chat, telephone and email links are provided.
 - An Admin Console link opens the authorised administration console at `https://rygate-digital-platform-staging.onrender.com/admin`; access remains protected by platform authentication.
 - The public enquiry portal and Admin Console link back to `https://rygatesecurity.co.za/` for straightforward switching between the public website and internal platform.
-- Alarm Monitoring & Armed Response sign-up and Standard Alarm Rental Agreement forms link to the supplied Jotform forms on the public website and in the Admin Console.\n- The enquiry service catalogue now covers guarding, alarms, electronic security installation/maintenance, risk assessment and technical consultation. Guard deployment details are only shown when guarding-related services are selected.\n- The website includes an Eastern Cape / Gqeberha regional section, a selected client-reference wordmark wall, and a Vivid Fire & Security Technology partner reference. Client logo artwork is still required before replacing the text wordmarks with official logos.\n- The image-led capability showcase uses Unsplash image delivery and responsive hover/focus states; it introduces no paid image subscription.
+- Alarm Monitoring & Armed Response sign-up and Standard Alarm Rental Agreement forms link to the supplied Jotform forms on the public website and in the Admin Console.
+- The enquiry service catalogue now covers guarding, alarms, electronic security installation/maintenance, risk assessment and technical consultation. Guard deployment details are only shown when guarding-related services are selected.
+- The website includes an Eastern Cape / Gqeberha regional section, a selected client-reference wordmark wall, and a Vivid Fire & Security Technology partner reference. Client logo artwork is still required before replacing the text wordmarks with official logos.
+- The image-led capability showcase uses Unsplash image delivery and responsive hover/focus states; it introduces no paid image subscription.
 - Company profile PDF is available for download.
 
 ## Deployment and domain safety
