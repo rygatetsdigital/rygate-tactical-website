@@ -14,9 +14,9 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 - Careers applicants can submit a PDF CV (maximum 4 MB) to `/api/recruitment/applications`. Open vacancies are loaded from `/api/recruitment/vacancies`.
 - The public platform applies origin checks, request validation, rate limits and server-side file signature/size validation.
 - WhatsApp click-to-chat, telephone and email links are provided.
-- A Staff Portal link opens the authorised staff console at `https://rygate-digital-platform-staging.onrender.com/admin`; access remains protected by platform authentication.
-- The public enquiry portal and staff console link back to `https://rygatesecurity.co.za/` for straightforward switching between the public website and internal platform.
-- The image-led capability showcase uses Unsplash image delivery and responsive hover/focus states; it introduces no paid image subscription.
+- An Admin Console link opens the authorised administration console at `https://rygate-digital-platform-staging.onrender.com/admin`; access remains protected by platform authentication.
+- The public enquiry portal and Admin Console link back to `https://rygatesecurity.co.za/` for straightforward switching between the public website and internal platform.
+- Alarm Monitoring & Armed Response sign-up and Standard Alarm Rental Agreement forms link to the supplied Jotform forms on the public website and in the Admin Console.\n- The enquiry service catalogue now covers guarding, alarms, electronic security installation/maintenance, risk assessment and technical consultation. Guard deployment details are only shown when guarding-related services are selected.\n- The website includes an Eastern Cape / Gqeberha regional section, a selected client-reference wordmark wall, and a Vivid Fire & Security Technology partner reference. Client logo artwork is still required before replacing the text wordmarks with official logos.\n- The image-led capability showcase uses Unsplash image delivery and responsive hover/focus states; it introduces no paid image subscription.
 - Company profile PDF is available for download.
 
 ## Deployment and domain safety
@@ -32,3 +32,10 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 - The hero image and Google Fonts currently load from external providers. They do not require paid subscriptions, but the page is not fully self-contained/offline.
 - A POPIA privacy-notice draft is available at `docs/POPIA_PRIVACY_NOTICE_DRAFT.md`; it is internal only and must not be published until legal entity, Information Officer, address, retention, recipients and cross-border processing details are completed and approved.
 - Remaining public-site sign-off: confirm WhatsApp number ownership; confirm image/content rights; and test quotation, assessment and recruitment submissions end to end.
+
+
+## Website content management
+- The public website is currently a static HTML/CSS/JavaScript site. It does not yet have a full CMS for editing page copy, images, layouts or theme settings through the Admin Console.
+- The public navigation label is "Admin Console"; this is an entry point to the existing internal business platform, not yet a website editor.
+- A proper Website Content Manager is a separate implementation item. It should use authenticated Management-only controls, structured editable content, approved theme presets and controlled image uploads; it must not expose raw HTML/CSS editing or GitHub credentials to website users.
+- Do not describe the website as CMS-managed until the content-management feature is implemented, tested and deployed.
