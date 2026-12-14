@@ -1,0 +1,34 @@
+name: Website source validation
+
+on:
+  pull_request:
+  push:
+    branches: [main, feature/website-content-manager]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check public website JavaScript syntax
+        run: node --check script.js
+      - name: Verify required page anchors and CMS integration hooks
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = [
+              'id="quote"', 'id="careers"', 'id="alarm-services"',
+              'id="eastern-cape"', 'id="clients"', 'data-cms-client-list',
+              'data-cms="heroLead"', 'data-cms="partnerDescription"',
+              'Admin Console', 'https://form.jotform.com/262985064272565',
+              'https://form.jotform.com/262888706392068'
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing required website content: " + ", ".join(missing))
+          print("Required website sections and CMS hooks are present.")
+          PY

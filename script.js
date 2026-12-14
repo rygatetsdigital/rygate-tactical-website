@@ -3,9 +3,51 @@ const nav=document.querySelector('.nav');
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open?'true':'false');menu.textContent=open?'×':'☰'});
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.textContent='☰'}));
 const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+const PLATFORM_API_BASE='https://rygate-digital-platform-staging.onrender.com';
+const safePublicImageUrl=value=>{
+  if(typeof value!=='string'||!value.trim())return '';
+  try{
+    if(value.startsWith('/api/website-content/media/'))return PLATFORM_API_BASE+value;
+    const parsed=new URL(value);
+    return parsed.protocol==='https:'?parsed.href:'';
+  }catch{return '';}
+};
+const applyWebsiteContent=content=>{
+  if(!content||typeof content!=='object')return;
+  document.querySelectorAll('[data-cms]').forEach(node=>{
+    const key=node.getAttribute('data-cms');
+    if(typeof content[key]==='string'&&content[key].trim())node.textContent=content[key];
+  });
+  const clients=document.querySelector('[data-cms-client-list]');
+  if(clients&&Array.isArray(content.clients)){
+    clients.replaceChildren();
+    content.clients.slice(0,30).forEach(name=>{
+      if(typeof name!=='string'||!name.trim())return;
+      const card=document.createElement('div');card.className='client-wordmark';
+      const label=document.createElement('strong');label.textContent=name.trim();
+      card.appendChild(label);clients.appendChild(card);
+    });
+  }
+  const partnerLink=document.querySelector('[data-cms-partner-link]');
+  if(partnerLink&&typeof content.partnerUrl==='string'&&/^https:\/\//i.test(content.partnerUrl))partnerLink.href=content.partnerUrl;
+  const heroImage=safePublicImageUrl(content.heroImageUrl);
+  if(heroImage){const hero=document.querySelector('.hero');if(hero)hero.style.backgroundImage='url("'+heroImage.replace(/"/g,'%22')+'")';}
+  const logoImage=safePublicImageUrl(content.logoImageUrl);
+  if(logoImage)document.querySelectorAll('.brand img,.footer-brand img').forEach(img=>img.src=logoImage);
+  const themes={
+    RYGATE_RED:{red:'#C8102E',black:'#090909',charcoal:'#151515'},
+    MONOCHROME:{red:'#52525B',black:'#090909',charcoal:'#27272A'},
+    NAVY:{red:'#1D4ED8',black:'#0B1220',charcoal:'#172554'}
+  };
+  const theme=themes[content.theme];if(theme){document.documentElement.style.setProperty('--red',theme.red);document.documentElement.style.setProperty('--black',theme.black);document.documentElement.style.setProperty('--charcoal',theme.charcoal);}
+};
+fetch(PLATFORM_API_BASE+'/api/website-content/public')
+  .then(response=>{if(!response.ok)throw new Error('Website content unavailable');return response.json();})
+  .then(result=>applyWebsiteContent(result.content))
+  .catch(()=>{/* Keep the published static copy available if the CMS API is sleeping or unavailable. */});
 
 // Public enquiry API. The server separately enforces its ALLOWED_ORIGINS policy.
-const ENQUIRY_API='https://rygate-digital-platform-staging.onrender.com/api/enquiries';
+const ENQUIRY_API=PLATFORM_API_BASE+'/api/enquiries';
 const quoteForm=document.getElementById('quoteForm');
 const formStatus=document.getElementById('formStatus');
 const submitButton=quoteForm?.querySelector('button[type="submit"]');
@@ -91,7 +133,7 @@ quoteForm?.addEventListener('submit',async event=>{
 
 
 // Secure public recruitment intake. CV files are PDF-only and size-limited by the API.
-const RECRUITMENT_API='https://rygate-digital-platform-staging.onrender.com/api/recruitment';
+const RECRUITMENT_API=PLATFORM_API_BASE+'/api/recruitment';
 const careerForm=document.getElementById('careerForm');
 const careerStatus=document.getElementById('careerStatus');
 const careerButton=careerForm?.querySelector('button[type="submit"]');
