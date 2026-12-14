@@ -38,7 +38,7 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 
 
 ## Website content management
-- The public website is currently a static HTML/CSS/JavaScript site. It does not yet have a full CMS for editing page copy, images, layouts or theme settings through the Admin Console.
-- The public navigation label is "Admin Console"; this is an entry point to the existing internal business platform, not yet a website editor.
-- A proper Website Content Manager is a separate implementation item. It should use authenticated Management-only controls, structured editable content, approved theme presets and controlled image uploads; it must not expose raw HTML/CSS editing or GitHub credentials to website users.
-- Do not describe the website as CMS-managed until the content-management feature is implemented, tested and deployed.
+- A Management-only Website Content Manager is being added to the Admin Console. It will edit approved page copy, Eastern Cape wording, client-name references, Vivid partner details, theme presets, hero imagery and logo imagery.
+- The website retrieves CMS content from the platform public content API and retains static HTML copy as a fallback if the API is unavailable or cold-starting.
+- The CMS uses structured fields, approved theme presets and controlled JPG/PNG/WebP image uploads; it does not expose raw HTML/CSS or GitHub credentials.
+- The platform-side implementation and database migration are in PR #59; the matching public-site integration is in PR #5. Do not describe CMS functionality as live until both PRs are merged, the migration is applied, and both deployments are verified.
