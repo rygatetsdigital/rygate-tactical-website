@@ -38,7 +38,9 @@ Static, responsive website for Rygate Tactical Solutions. The site is intended f
 
 
 ## Website content management
-- A Management-only Website Content Manager is being added to the Admin Console. It will edit approved page copy, Eastern Cape wording, client-name references, Vivid partner details, theme presets, hero imagery and logo imagery.
-- The website retrieves CMS content from the platform public content API and retains static HTML copy as a fallback if the API is unavailable or cold-starting.
-- The CMS uses structured fields, approved theme presets and controlled JPG/PNG/WebP image uploads; it does not expose raw HTML/CSS or GitHub credentials.
-- The platform-side implementation and database migration are in PR #59; the matching public-site integration is in PR #5. Do not describe CMS functionality as live until both PRs are merged, the migration is applied, and both deployments are verified.
+- The Management-only Website Content Manager is available in the Admin Console under Configuration for users with the admin:settings permission.
+- It edits homepage wording, About copy, Eastern Cape wording, client-name references, Vivid partner details, approved theme presets, hero imagery and the Rygate logo image.
+- The website retrieves content from the platform public content API and retains static HTML copy as a fallback if the API is unavailable or cold-starting.
+- Uploaded JPG/PNG/WebP images are limited to 2 MB and stored in the platform PostgreSQL database. Content changes are recorded in an audit log.
+- The CMS uses structured fields and approved theme presets. It is not a drag-and-drop page builder and does not expose raw HTML/CSS or GitHub credentials.
+- Client references are currently text wordmarks; approved official client logo artwork is still required before displaying those logos.
